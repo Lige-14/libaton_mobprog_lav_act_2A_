@@ -2,21 +2,47 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 
-class NotificationCard extends StatelessWidget {
+class CustomInfo extends StatelessWidget {
   final String userName;
   final String message;
   final String time;
   final IconData icon;
   final bool isUnread;
+  final String? imageUrl;
 
-  const NotificationCard({
+  const CustomInfo({
     super.key,
     required this.userName,
     required this.message,
     required this.time,
     required this.icon,
     this.isUnread = false,
+    this.imageUrl,
   });
+
+  Widget _buildAvatar() {
+    const fallback = CircleAvatar(
+      backgroundColor: fbPrimary,
+      child: Icon(Icons.person, color: fbTextColorWhite),
+    );
+
+    final value = imageUrl?.trim() ?? '';
+    if (value.isEmpty) return fallback;
+
+    if (value.startsWith('assets/')) {
+      return CircleAvatar(
+        backgroundImage: AssetImage(value),
+        onBackgroundImageError: (_, _) {},
+        child: null,
+      );
+    }
+
+    return CircleAvatar(
+      backgroundImage: NetworkImage(value),
+      onBackgroundImageError: (_, _) {},
+      child: null,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +54,24 @@ class NotificationCard extends StatelessWidget {
           horizontal: ScreenUtil().setWidth(14),
           vertical: ScreenUtil().setHeight(4),
         ),
-        leading: CircleAvatar(
-          backgroundColor: fbPrimary,
-          child: Icon(icon, color: fbTextColorWhite),
+        leading: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            _buildAvatar(),
+            Positioned(
+              right: -2,
+              bottom: -2,
+              child: CircleAvatar(
+                radius: ScreenUtil().setSp(8),
+                backgroundColor: fbPrimary,
+                child: Icon(
+                  icon,
+                  size: ScreenUtil().setSp(9),
+                  color: fbTextColorWhite,
+                ),
+              ),
+            ),
+          ],
         ),
         title: Text.rich(
           TextSpan(

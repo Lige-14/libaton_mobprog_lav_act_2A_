@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -12,7 +12,7 @@ class NewsFeedCard extends StatelessWidget {
   final String? imageUrl;
   final String? avatarUrl;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -24,10 +24,20 @@ class NewsFeedCard extends StatelessWidget {
   });
 
   Widget _buildAvatar() {
-    if (avatarUrl != null && avatarUrl!.isNotEmpty) {
+    final value = avatarUrl?.trim() ?? '';
+    if (value.isNotEmpty) {
+      if (value.startsWith('assets/')) {
+        return CircleAvatar(
+          radius: ScreenUtil().setSp(16),
+          backgroundImage: AssetImage(value),
+          onBackgroundImageError: (_, _) {},
+          child: null,
+        );
+      }
+
       return CircleAvatar(
         radius: ScreenUtil().setSp(16),
-        backgroundImage: NetworkImage(avatarUrl!),
+        backgroundImage: NetworkImage(value),
         onBackgroundImageError: (_, _) {},
         child: null,
       );
@@ -48,22 +58,30 @@ class NewsFeedCard extends StatelessWidget {
       return SizedBox(height: ScreenUtil().setHeight(1));
     }
 
-    if (imageUrl != null && imageUrl!.isNotEmpty) {
+    final value = imageUrl?.trim() ?? '';
+    if (value.isNotEmpty) {
+      final image = value.startsWith('assets/')
+          ? Image.asset(
+              value,
+              width: double.infinity,
+              height: ScreenUtil().setHeight(180),
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) =>
+                  const SizedBox.shrink(),
+            )
+          : Image.network(
+              value,
+              width: double.infinity,
+              height: ScreenUtil().setHeight(180),
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) =>
+                  const SizedBox.shrink(),
+            );
       return Padding(
         padding: EdgeInsets.symmetric(vertical: ScreenUtil().setHeight(6)),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-          child: Image.network(
-            imageUrl!,
-            width: double.infinity,
-            height: ScreenUtil().setHeight(180),
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) => SizedBox(
-              height: ScreenUtil().setHeight(160),
-              width: double.infinity,
-              child: const Placeholder(),
-            ),
-          ),
+          child: image,
         ),
       );
     }

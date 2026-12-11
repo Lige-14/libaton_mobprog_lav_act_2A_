@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -8,7 +8,7 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Jerico Libaton',
           postContent: 'Happy Birthday to me! 🎉🎂',
           numOfLikes: 100,
@@ -19,7 +19,7 @@ class NewsFeedScreen extends StatelessWidget {
           imageUrl:
               'https://aphrodite.gmanetwork.com/entertainment/articles/640_480_2_-20250219144446.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Ayessa Dionisio',
           postContent: 'Celebrating my birthday with friends and family! 🥳',
           numOfLikes: 200,
@@ -30,56 +30,56 @@ class NewsFeedScreen extends StatelessWidget {
           imageUrl:
               'https://upload.wikimedia.org/wikipedia/commons/8/83/Happy_family_2.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Marco Reyes',
           postContent: 'A little sunshine makes everything better.',
           numOfLikes: 58,
           date: 'November 26',
           hasImage: true,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Mia Santos',
           postContent: 'Coffee first, then a productive day ☕',
           numOfLikes: 42,
           date: 'November 25',
           hasImage: false,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Paolo Cruz',
           postContent: 'Weekend getaway with my favorite people!',
           numOfLikes: 126,
           date: 'November 24',
           hasImage: true,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Ella Garcia',
           postContent: 'Learning something new every day.',
           numOfLikes: 35,
           date: 'November 23',
           hasImage: false,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Noah Flores',
           postContent: 'Good food and good company. What more could I ask for?',
           numOfLikes: 91,
           date: 'November 22',
           hasImage: true,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Sofia Mendoza',
           postContent: 'Taking a moment to appreciate the little things.',
           numOfLikes: 67,
           date: 'November 21',
           hasImage: false,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Liam Torres',
           postContent: 'Finished my project! Time to celebrate 🎉',
           numOfLikes: 143,
           date: 'November 20',
           hasImage: true,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Isabel Ramos',
           postContent: 'Wishing everyone a wonderful week ahead!',
           numOfLikes: 29,

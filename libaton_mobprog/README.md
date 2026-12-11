@@ -1,5 +1,5 @@
 # Libaton Mobile Programming — Flutter Social Media App
 
-## Lab Activity 2A: Laboratory Discussion
+## Lab Activity 3A: Laboratory Discussion
 
-I built reusable post and notification cards inside a ScreenUtilInit layout and route setup so feeds and notifications scale and scroll cleanly across views. Using these components, I implemented dynamic post details, conditional photos, a screen-aware header, bottom navigation, and a custom purple theme for Libaton Social (shown as Liton Social in the header). The main challenges were keeping responsive sizing consistent, separating read/unread and media states clearly, and keeping routes and navigation headers in sync.
+For Lab Activity 3A, I integrated reusable widgets—such as PostCard, CustomInformation, CustomButton, and CustomText—into ProfileScreen alongside a GridView for the Photos tab, while reusing PostCard and updating image handling across the feed and notifications so both asset and network images work with fallbacks. Main challenges included passing consistent data across tabs and screens, handling missing or empty image sources without errors, and keeping scrollable sections and grids well-proportioned—which I addressed by passing structured widget parameters, adding fallback checks, and using scrollable layout containers.
